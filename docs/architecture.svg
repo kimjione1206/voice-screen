@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" font-family="-apple-system,'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif" role="img" aria-label="voice-screen 구조">
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#c2410c"/></marker>
+<marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1d4ed8"/></marker>
+<marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#64748b"/></marker>
+</defs>
+<rect width="1200" height="600" rx="16" fill="#f8fafc"/>
+<g fill="#fff" stroke="#cbd5e1" stroke-width="2">
+<rect x="40" y="70" width="200" height="130" rx="14"/>
+<rect x="340" y="70" width="230" height="130" rx="14"/>
+<rect x="40" y="390" width="200" height="130" rx="14"/>
+<rect x="340" y="390" width="230" height="130" rx="14"/>
+</g>
+<rect x="700" y="40" width="460" height="510" rx="18" fill="#fff7ed" stroke="#fdba74" stroke-width="2"/>
+<g fill="#fff" stroke="#fdba74" stroke-width="2"><rect x="730" y="100" width="400" height="100" rx="12"/></g>
+<g fill="#fff" stroke="#cbd5e1" stroke-width="2"><rect x="730" y="280" width="400" height="90" rx="12"/><rect x="730" y="420" width="400" height="100" rx="12"/></g>
+<g fill="#0f172a" font-size="21" font-weight="700">
+<text x="140" y="125" text-anchor="middle">오른쪽 Option</text>
+<text x="455" y="125" text-anchor="middle">Hammerspoon</text>
+<text x="730" y="78">통로 (터미널 창 하나)</text>
+<text x="930" y="142" text-anchor="middle">옆문 pipe.sock</text>
+<text x="930" y="320" text-anchor="middle">Claude Code</text>
+<text x="930" y="462" text-anchor="middle">플러그인</text>
+<text x="140" y="445" text-anchor="middle">화면 말풍선</text>
+<text x="455" y="445" text-anchor="middle">Hammerspoon</text>
+</g>
+<g fill="#475569" font-size="16" text-anchor="middle">
+<text x="140" y="155">어느 창을 보고 있든</text>
+<text x="455" y="155">단축키를 듣고</text>
+<text x="455" y="177">틀어 둔 소리를 멈춤</text>
+<text x="930" y="172">입력칸이 보일 때만 키를 넣음</text>
+<text x="930" y="348">/voice 받아쓰기 그대로</text>
+<text x="930" y="492">그리기 도구와 말풍선 모드</text>
+<text x="140" y="475">클릭은 통과함</text>
+<text x="455" y="475">선과 말풍선을 그림</text>
+</g>
+<g fill="none" stroke-width="3">
+<path d="M240 135H336" stroke="#c2410c" marker-end="url(#a)"/>
+<path d="M570 135H726" stroke="#c2410c" marker-end="url(#a)"/>
+<path d="M930 200V276" stroke="#c2410c" marker-end="url(#a)"/>
+<path d="M930 370V416" stroke="#1d4ed8" marker-end="url(#b)"/>
+<path d="M730 465H574" stroke="#1d4ed8" marker-end="url(#b)"/>
+<path d="M340 455H244" stroke="#1d4ed8" marker-end="url(#b)"/>
+<path d="M455 200V295H726" stroke="#64748b" stroke-dasharray="7 6" marker-end="url(#g)"/>
+</g>
+<g font-size="15" font-weight="600">
+<text x="635" y="98" text-anchor="middle" fill="#c2410c">state</text><text x="635" y="118" text-anchor="middle" fill="#c2410c">space, enter</text>
+<text x="945" y="244" fill="#c2410c">음성 키</text>
+<text x="635" y="448" text-anchor="middle" fill="#1d4ed8">localhost</text><text x="635" y="492" text-anchor="middle" fill="#1d4ed8">열쇠 확인</text>
+<text x="470" y="320" fill="#475569">1초마다 찍은 화면 사진</text><text x="470" y="342" fill="#475569">Claude가 필요할 때 읽음</text>
+</g>
+<text x="40" y="575" font-size="15" fill="#64748b">주황은 말이 들어가는 길, 파랑은 답이 돌아오는 길입니다. 창을 앞으로 꺼내거나 맥 키를 대신 누르는 곳은 없습니다.</text>
+</svg>

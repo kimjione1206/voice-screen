@@ -1,0 +1,24 @@
+#!/bin/sh
+# voice-screen [claude 인자...]   받아쓰기 전용 통로 안에서 Claude Code 를 연다
+# voice-screen --state            통로가 읽은 지금 상태를 보여 준다 (키는 넣지 않음)
+# voice-screen --play 파일...     소리를 차례로 튼다. 받아쓰기를 시작하면 남은 것까지 멈춘다
+set -eu
+dir="$HOME/.voice-screen"
+
+case "${1:-}" in
+  --state)
+    echo state | /usr/bin/nc -U -w 1 "$dir/pipe.sock" 2>/dev/null || { echo "열려 있는 통로가 없어요. (No open pipe.)" >&2; exit 1; }
+    ;;
+  --play)
+    shift
+    rm -f "$dir/stop"
+    for f in "$@"; do
+      afplay "$f" || true
+      if [ -e "$dir/stop" ]; then echo "사용자가 소리를 멈춤: $f"; exit 1; fi
+    done
+    ;;
+  *)
+    claude=$(command -v claude) || { echo "claude 명령을 찾지 못했어요. (Claude Code is not on your PATH.)" >&2; exit 1; }
+    exec python3 -I "$dir/relay.py" "$dir/pipe.sock" "$claude" "$@"
+    ;;
+esac

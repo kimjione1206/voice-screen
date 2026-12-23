@@ -1,0 +1,10 @@
+{
+  "name": "voice-screen",
+  "version": "0.2.0",
+  "description": "Talk to Claude Code from any window on a Mac and get answers drawn on the screen. Needs the bundled pipe and Hammerspoon script, installed separately with install.sh.",
+  "author": { "name": "kimjione1206" },
+  "repository": "https://github.com/kimjione1206/voice-screen",
+  "network": { "hosts": ["localhost:47821"] },
+  "license": "MIT",
+  "keywords": ["macos", "hammerspoon", "voice", "dictation", "screen"]
+}

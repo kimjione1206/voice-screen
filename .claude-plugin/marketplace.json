@@ -1,0 +1,12 @@
+{
+  "name": "voice-screen",
+  "description": "Hands-free Claude Code on a Mac",
+  "owner": { "name": "kimjione1206" },
+  "plugins": [
+    {
+      "name": "voice-screen",
+      "source": "./",
+      "description": "Talk to Claude Code from any window on a Mac and get answers drawn on the screen"
+    }
+  ]
+}
