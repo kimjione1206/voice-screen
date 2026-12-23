@@ -6,8 +6,6 @@
 
 ![오른쪽 Option을 누르면 Hammerspoon이 통로의 옆문으로 신호를 보내고, 통로가 Claude Code의 음성 키를 누른다. Claude의 답은 플러그인과 Hammerspoon을 거쳐 화면 말풍선으로 돌아온다.](docs/architecture.svg)
 
-[소개 영상 보기 (2분 50초)](docs/intro.mp4). 영상 속 화면은 설명용으로 그린 그림입니다.
-
 저는 개발자가 아니고, Claude와 이야기하면서 만들었습니다. Anthropic과는 관계없는 개인 작업입니다.
 
 *[English summary](#english) is at the bottom.*
@@ -132,6 +130,5 @@ This is an independent project, not affiliated with or endorsed by Anthropic. Cl
 
 ## 라이선스
 
-[MIT](LICENSE). 소개 영상(`docs/intro.mp4`)은 MIT에 들어가지 않습니다. 영상 속 목소리와 음악은 ElevenLabs로 만든 것이라 따로 떼어 쓰거나 다시 나눠 줄 수 없습니다.
+[MIT](LICENSE).
 
-The intro video (`docs/intro.mp4`) is not covered by the MIT license. Its voice and music were generated with ElevenLabs and may not be extracted or redistributed separately.
