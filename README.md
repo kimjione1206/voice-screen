@@ -8,6 +8,8 @@
 
 저는 개발자가 아니고, Claude와 이야기하면서 만들었습니다. Anthropic과는 관계없는 개인 작업입니다.
 
+소개 영상(3분, 한국어): https://youtu.be/LWzM_fIXGPE
+
 *[English summary](#english) is at the bottom.*
 
 ## 설치하기 전에 꼭 읽어 주세요
@@ -116,6 +118,8 @@ claude plugin uninstall voice-screen
 voice-screen lets you talk to Claude Code on a Mac without leaving the window you are looking at. Tap right Option to start dictation, tap again to send, and read the answer in speech bubbles drawn on your screen.
 
 Claude Code runs inside a small pseudo-terminal relay (`voice-screen` instead of `claude`). The hotkey never focuses a window or synthesizes Mac key presses. It writes one of three words (`state`, `space`, `enter`) to a private Unix socket, and the relay presses Claude Code's own `/voice` key only when it can see the input box. It refuses when a permission prompt or menu is on screen. A prompt that appears in the same instant as the key press is the one case it cannot fully rule out.
+
+Intro video (3 min, in Korean): https://youtu.be/LWzM_fIXGPE
 
 Please read this before installing.
 
