@@ -14,9 +14,9 @@
 
 ## 설치하기 전에 꼭 읽어 주세요
 
-**화면을 1초마다 찍습니다.** Claude가 지금 무슨 화면인지 알아야 하기 때문입니다. 최근 60장이 `~/Library/Caches/voice-screen`에 남고, 그때 떠 있던 메일이나 채팅이나 비밀번호도 그대로 찍힙니다. 통로를 닫아 두어도 Hammerspoon이 켜져 있으면 계속 찍습니다. 사진은 맥 안에만 있지만 Claude가 한 장을 읽는 순간 그 사진은 Anthropic 서버로 갑니다. 민감한 화면을 열기 전에 메뉴 막대의 `●60`을 눌러 주세요. 찍기가 멈추고 남은 사진도 지워집니다. Hammerspoon을 그냥 종료하면 마지막 60장은 남습니다.
+**화면을 1초마다 찍습니다.** Claude가 지금 무슨 화면인지 알아야 하기 때문입니다. 최근 60장이 `~/Library/Caches/voice-screen`에 남고, 그때 떠 있던 메일이나 채팅이나 비밀번호도 그대로 찍힙니다. 통로를 닫아 두어도 Hammerspoon이 켜져 있으면 계속 찍습니다. 사진은 맥 안에만 있지만 Claude가 한 장을 읽는 순간 그 사진은 Anthropic 서버로 갑니다. 민감한 화면을 열기 전에 메뉴 막대의 `●60`을 눌러 주세요. 찍기가 멈추고 남은 사진도 지워집니다. 다만 Hammerspoon이나 맥을 다시 켜면 찍기도 다시 시작됩니다. Hammerspoon을 그냥 종료하면 마지막 60장은 남습니다. Claude가 이미 읽은 사진은 Claude Code의 대화 기록(`~/.claude/projects`)에도 남고, 이건 `●60`이나 `uninstall.sh`로 지워지지 않습니다.
 
-**잘못 알아들은 말도 그대로 전송됩니다.** 보내기 전에 확인하는 단계가 없습니다. Claude Code를 권한 확인 없이 돌리는 방식(`bypassPermissions`)과 함께 쓰면 잘못 들은 말이 곧바로 실행되고, 화면 속 웹 페이지나 메일에 Claude를 속이는 글이 숨어 있어도 막아 줄 확인 창이 없습니다. 평소 권한 설정으로 쓰시길 권합니다. 이 도구는 권한 설정을 바꾸지 않습니다.
+**잘못 알아들은 말도 그대로 전송됩니다.** 보내기 전에 확인하는 단계가 없습니다. Claude Code를 권한 확인 없이 돌리는 방식(`bypassPermissions`)과 함께 쓰면 잘못 들은 말이 곧바로 실행되고, 화면 속 웹 페이지나 메일에 Claude를 속이는 글이 숨어 있어도 막아 줄 확인 창이 없습니다. Claude Code 2.1.357의 기본값인 자동 모드(auto)도 위험이 낮다고 본 일은 묻지 않고 실행합니다. 매번 확인받으려면 `voice-screen --permission-mode default`로 여세요. 이 방식을 권합니다. 이 도구는 권한 설정을 바꾸지 않습니다.
 
 **받아쓰기 음성은 Anthropic 서버로 갑니다.** Claude Code의 `/voice` 기능을 그대로 쓰기 때문입니다.
 
@@ -63,7 +63,7 @@ voice-screen
 2. 말합니다.
 3. 한 번 더 누릅니다. 말이 글로 바뀌어 전송됩니다.
 
-통로는 한 번에 하나만 열립니다. 그냥 `claude`로 연 대화에는 말이 들어가지 않습니다. 질문이나 허락을 묻는 창이 떠 있으면 키를 넣지 않고 그렇다고 알려 줍니다.
+통로는 한 번에 하나만 열립니다. 그냥 `claude`로 연 대화에는 말이 들어가지 않습니다. 질문이나 허락을 묻는 창이 떠 있으면 키를 넣지 않고 그렇다고 알려 줍니다. 창이 뜨는 바로 그 순간에 키가 겹치는 일까지 완전히 막지는 못합니다.
 
 Claude가 화면 사진을 읽을 때마다 묻는 게 번거로우면 `~/.claude/settings.json`에 이것만 허락해 두세요.
 
@@ -80,7 +80,7 @@ Claude가 화면 사진을 읽을 때마다 묻는 게 번거로우면 `~/.claud
 | 전체 화면 영상을 앞에 두고 실제로 말하기 | 정리하기 전의 시험판에서 한 문장이 들어가고 답이 왔습니다. 그 앞의 한 번은 말을 알아듣지 못했습니다 |
 | 평소 대화를 통로로 옮겨 쓰기 | 오른쪽 Option으로 말한 지시가 들어옵니다. 옮긴 지 하루도 안 됐습니다 |
 | 이 저장소의 코드 | 임시 홈 폴더에 설치해 진짜 Claude Code를 통로 안에서 열었습니다. 로그인 대신 가짜 서버를 썼습니다. 글이 있을 때만 엔터가 들어갔고, 폴더 신뢰 창과 허락 창에는 아무 키도 들어가지 않았습니다. 그리기 도구의 요청이 열쇠와 함께 나가는 것도 봤습니다 |
-| 자동 시험 35가지 | 모두 통과했습니다. 가짜 음성 프로그램과 가짜 Hammerspoon을 씁니다 |
+| 자동 시험 38가지 | 모두 통과했습니다. 가짜 음성 프로그램과 가짜 Hammerspoon을 씁니다 |
 
 아직 못 한 것도 있습니다.
 
@@ -88,7 +88,7 @@ Claude가 화면 사진을 읽을 때마다 묻는 게 번거로우면 `~/.claud
 * 다른 맥이나 새 계정에 처음부터 설치해 본 적이 없습니다.
 * 녹음이 켜졌는지는 Claude Code 화면의 `REC` 표시를 읽어 알아냅니다. 실제 녹음에서 이 표시를 얼마나 잘 알아보는지는 재지 않았습니다. 표시를 못 찾으면 3초 뒤에 "말하세요"를 띄우므로, 녹음이 안 켜졌는데 뜰 수도 있습니다.
 * 음악 앱과 QuickTime을 멈추는 부분은 시험하지 못했습니다. 브라우저에서 나는 소리는 멈추지 않습니다.
-* 그림 위치는 레티나 화면 한 대에서만 맞춰 봤습니다. 주 화면 하나만 찍습니다.
+* 그림 위치는 레티나 화면 한 대에서만 맞춰 봤습니다. 한 번에 화면 하나, 지금 쓰는 창이 있는 화면만 찍습니다. 모니터가 여럿이면 찍히는 화면이 따라 바뀝니다.
 
 Claude Code의 화면 모양이 바뀌면 상태를 못 읽을 수 있습니다. 그럴 때는 엉뚱한 곳에 키를 넣지 않고 거절하도록 만들었습니다.
 
@@ -117,12 +117,12 @@ claude plugin uninstall voice-screen
 
 voice-screen lets you talk to Claude Code on a Mac without leaving the window you are looking at. Tap right Option to start dictation, tap again to send, and read the answer in speech bubbles drawn on your screen.
 
-Claude Code runs inside a small pseudo-terminal relay (`voice-screen` instead of `claude`). The hotkey never focuses a window or synthesizes Mac key presses. It writes one of three words (`state`, `space`, `enter`) to a private Unix socket, and the relay presses Claude Code's own `/voice` key only when it can see the input box. Permission prompts and menus never receive a key.
+Claude Code runs inside a small pseudo-terminal relay (`voice-screen` instead of `claude`). The hotkey never focuses a window or synthesizes Mac key presses. It writes one of three words (`state`, `space`, `enter`) to a private Unix socket, and the relay presses Claude Code's own `/voice` key only when it can see the input box. It refuses when a permission prompt or menu is on screen. A prompt that appears in the same instant as the key press is the one case it cannot fully rule out.
 
 Please read this before installing.
 
-* It saves a screenshot of your main display every second and keeps the last 60 on disk, even when the relay is closed. Click `●60` in the menu bar to stop and delete them. Any screenshot Claude reads is sent to Anthropic, and so is dictation audio.
-* Misheard speech is sent as is. With permission checks bypassed, it also runs as is, and nothing stands between a malicious page on your screen and your computer. Use normal permissions.
+* It saves a screenshot of the display with the focused window every second and keeps the last 60 on disk, even when the relay is closed. Click `●60` in the menu bar to stop and delete them. It starts again when Hammerspoon or the Mac restarts, and screenshots Claude has read also stay in Claude Code's own transcripts (`~/.claude/projects`). Any screenshot Claude reads is sent to Anthropic, and so is dictation audio.
+* Misheard speech is sent as is. With permission checks bypassed, it also runs as is, and nothing stands between a malicious page on your screen and your computer. Auto mode, the default in Claude Code 2.1.357, also runs actions it rates as low risk without asking. To be asked each time, which I recommend, start with `voice-screen --permission-mode default`.
 * Other programs running as your user can use the socket.
 * It has been used on one Mac for less than a day. Real speech was tested with my personal setup, which has the same structure, and not yet with this cleaned-up repository. It has not been installed from scratch on another machine.
 

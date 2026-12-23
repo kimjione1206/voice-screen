@@ -137,6 +137,26 @@ class ThroughThePipe(unittest.TestCase):
         time.sleep(0.2)
         self.assertEqual(self.lines(), [])
 
+    def test_no_key_while_the_new_screen_is_still_unread(self):
+        """허락 창이 막 그려졌는데 통로가 아직 못 읽은 순간. 옛 화면만 보고 엔터를 넣으면 안 된다"""
+        screen = relay.Screen(12, 60)
+        screen.feed('\r\n'.join(['', RULE, '❯ 폴더 열어', RULE]) + '\x1b[3;12H')
+        ours, claude = socket.socketpair()
+        path = tempfile.mkdtemp(prefix='vs') + '/s'
+        self.addCleanup(shutil.rmtree, os.path.dirname(path), True)
+        srv = socket.socket(socket.AF_UNIX)
+        srv.bind(path)
+        srv.listen(1)
+        for s in (ours, claude, srv):
+            self.addCleanup(s.close)
+        self.sock = path
+        claude.sendall('허락 창'.encode())
+        threading.Thread(target=relay.door, args=(srv, ours.fileno(), screen, threading.Lock()), daemon=True).start()
+        self.assertFalse(self.ask('enter')['sent'])
+        ours.recv(100)  # 새 화면을 다 읽은 뒤에는 넣는다
+        self.assertTrue(self.ask('enter')['sent'])
+        self.assertEqual(claude.recv(100), b'\r')
+
     def test_unknown_word_gets_no_key(self):
         self.open()
         for word in ('rm -rf', 'y', '\r', 'space\nenter'):

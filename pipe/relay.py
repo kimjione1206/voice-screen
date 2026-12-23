@@ -9,7 +9,7 @@
 
 쓰는 법: python3 -I relay.py <소켓 경로> <명령> [인자...]
 """
-import codecs, fcntl, json, os, pty, queue, re, select, signal, socket, struct, sys, termios, threading, tty
+import codecs, fcntl, json, os, pty, queue, re, select, signal, socket, struct, sys, termios, threading, time, tty
 import unicodedata
 
 SEQ = re.compile(
@@ -153,7 +153,7 @@ class Screen:
         elif c == 'P':
             row[:] = (row[:x] + row[x + one:] + [BLANK] * self.cols)[:self.cols]
         elif c == '@':
-            row[:] = (row[:x] + [BLANK] * one + row[x:])[:self.cols]
+            row[:] = (row[:x] + [BLANK] * min(one, self.cols) + row[x:])[:self.cols]
         elif c in 'LM':
             if self.top <= self.y <= self.bottom:
                 self.scroll(self.y, one if c == 'M' else -one)
@@ -223,13 +223,19 @@ def door(srv, fd, screen, lock):
         try:
             c.settimeout(1)
             word = c.recv(64).decode('ascii', 'replace').strip()
-            with lock:
-                r = read_state(screen)
-                state = r.get('state')
-                r['sent'] = (word == 'space' and state in ('idle', 'rec')
-                             or word == 'enter' and state == 'idle' and r['typed'] != '')
-                if r['sent']:
-                    os.write(fd, b' ' if word == 'space' else b'\r')
+            for left in reversed(range(20)):
+                with lock:
+                    # 아직 못 읽은 새 화면이 있으면(허락 창이 막 떴을 수 있다) 옛 화면만 보고 키를 넣지 않는다
+                    fresh = not select.select([fd], [], [], 0)[0]
+                    if fresh or word == 'state' or not left:
+                        r = read_state(screen)
+                        state = r.get('state')
+                        r['sent'] = fresh and (word == 'space' and state in ('idle', 'rec')
+                                               or word == 'enter' and state == 'idle' and r['typed'] != '')
+                        if r['sent']:
+                            os.write(fd, b' ' if word == 'space' else b'\r')
+                        break
+                time.sleep(0.01)
             c.sendall(json.dumps(r, ensure_ascii=False).encode() + b'\n')
         except Exception:  # 한 번 실패해도 옆문은 계속 연다
             pass
@@ -294,20 +300,19 @@ def main():
                     screen.resize(*struct.unpack('4H', size)[:2])
                     fcntl.ioctl(fd, termios.TIOCSWINSZ, size)
             if fd in r:
-                try:
-                    d = os.read(fd, 65536)
-                except OSError:
-                    break
-                if not d:
-                    break
-                out.put(d)
-                text = decode(d)
-                with lock:
+                with lock:  # 읽기와 옮겨 적기를 한 번에 해서 옆문이 옛 화면을 보지 않게 한다
                     try:
-                        screen.feed(text)
+                        d = os.read(fd, 65536)
+                    except OSError:
+                        break
+                    if not d:
+                        break
+                    try:
+                        screen.feed(decode(d))
                     except Exception:  # 화면을 잘못 읽어도 대화는 끊기지 않게 한다. 빈 화면이면 키를 거절한다
                         screen.rest = ''
                         screen.clear()
+                out.put(d)
             if 0 in r:
                 d = os.read(0, 65536)
                 if not d:
@@ -315,7 +320,8 @@ def main():
                 if d != b'\x1a':  # Ctrl+Z 로 멈추면 되살릴 셸이 없어서 굳는다
                     os.write(fd, d)
     finally:
-        os.unlink(path)
+        if os.path.exists(path):
+            os.unlink(path)
         if shower.is_alive():
             try:
                 out.put(None, timeout=1)

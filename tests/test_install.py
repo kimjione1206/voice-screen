@@ -51,6 +51,13 @@ class Install(unittest.TestCase):
         self.assertNotEqual(self.sh('sh', str(ROOT / 'install.sh'), '--yes').returncode, 0)
         self.assertIn('다른 도구', other.read_text())
 
+    def test_does_not_touch_someone_elses_module(self):
+        other = self.home / '.hammerspoon/voice_screen.lua'
+        other.write_text('-- 내가 만든 다른 모듈\n')
+        self.assertNotEqual(self.sh('sh', str(ROOT / 'install.sh'), '--yes').returncode, 0)
+        self.sh('sh', str(ROOT / 'uninstall.sh'))
+        self.assertIn('다른 모듈', other.read_text())
+
 
 if __name__ == '__main__':
     unittest.main()

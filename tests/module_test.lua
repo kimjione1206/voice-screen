@@ -168,6 +168,13 @@ check("닫기 단추를 누르면 사라진다", not askBox.shown and not askBtn
 post("ask 200,200 지울까요?"); askBox = canvases[#canvases - 1]; post("done")
 check("done 이 오면 사라진다", not askBox.shown)
 
+-- 열쇠 파일이 비어 있으면 아무도 못 들어온다
+local keep = io.open
+io.open = function(path) if path:find("/token$") then return { read = function() return "" end, close = function() end } end end
+dofile("hammerspoon/voice_screen.lua")
+check("열쇠가 비어 있으면 빈 열쇠도 거절한다", select(2, server.fn("POST", "/ink", { ["X-Ink-Token"] = "" }, "say 1,1 글")) == 403)
+io.open = keep
+
 -- 9. 화면 사진
 reset(); menuClick()
 local wiped = false

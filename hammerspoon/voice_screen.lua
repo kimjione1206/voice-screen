@@ -307,7 +307,7 @@ end
 
 M.inkServer = hs.httpserver.new(false, false)
 M.inkServer:setInterface("localhost"):setPort(INK_PORT):setCallback(function(method, path, headers, body)
-  if method ~= "POST" or not inkToken or headers["X-Ink-Token"] ~= inkToken or #body > 8000 then return "no", 403, {} end
+  if method ~= "POST" or not inkToken or inkToken == "" or headers["X-Ink-Token"] ~= inkToken or #body > 8000 then return "no", 403, {} end
   local ok, msg = pcall(hs.json.decode, body)
   if ok and type(msg) == "table" and type(msg.text) == "string" then
     pcall(inkDraw, msg.text, msg.final == true)

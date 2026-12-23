@@ -5,11 +5,11 @@ hs="$HOME/.hammerspoon"
 
 if [ -f "$hs/init.lua" ]; then
   tmp=$(mktemp)
-  grep -v '^require("voice_screen")$' "$hs/init.lua" > "$tmp" || true
+  grep -v '^require("voice_screen")$' "$hs/init.lua" > "$tmp" || [ $? -eq 1 ] # 1은 남는 줄이 없다는 뜻. 다른 오류면 init.lua 를 건드리지 않고 멈춘다
   cat "$tmp" > "$hs/init.lua"
   rm -f "$tmp"
 fi
-rm -f "$hs/voice_screen.lua"
+if grep -qs '^-- voice-screen:' "$hs/voice_screen.lua"; then rm -f "$hs/voice_screen.lua"; fi
 if grep -qs '\.voice-screen' "$HOME/.local/bin/voice-screen"; then rm -f "$HOME/.local/bin/voice-screen"; fi
 rm -rf "$HOME/.voice-screen" "$HOME/Library/Caches/voice-screen"
 
